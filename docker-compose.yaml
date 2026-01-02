@@ -1,0 +1,12 @@
+services:
+  web:
+    image: nginx:alpine
+    labels:
+      - "stevedore.ingress.enabled=true"
+      - "stevedore.ingress.subdomain=test"
+      - "stevedore.ingress.port=80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
