@@ -9,6 +9,8 @@ services:
       - "stevedore.ingress.subdomain=test"
       # Use host port since dyndns uses host networking
       - "stevedore.ingress.port=8082"
+      # Nginx doesn't have /health by default, use root path
+      - "stevedore.ingress.healthcheck=/"
     healthcheck:
       # Check container's internal port 80 (nginx default)
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/"]
