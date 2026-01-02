@@ -1,12 +1,17 @@
 services:
   web:
     image: nginx:alpine
+    # Expose to host for dyndns reverse proxy (runs with host networking)
+    ports:
+      - "8082:80"
     labels:
       - "stevedore.ingress.enabled=true"
       - "stevedore.ingress.subdomain=test"
-      - "stevedore.ingress.port=80"
+      # Use host port since dyndns uses host networking
+      - "stevedore.ingress.port=8082"
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      # Check container's internal port 80 (nginx default)
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/"]
       interval: 10s
       timeout: 5s
       retries: 3
